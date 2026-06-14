@@ -532,6 +532,50 @@ function init() {
   updateLanguageUI();
   updateThemeUI();
   initHeroVideo();
+  checkUrlParams();
+}
+
+function checkUrlParams() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const catParam = urlParams.get('cat');
+  if (catParam) {
+    const catMap = {
+      'grad': 'تخرج',
+      'graduation': 'تخرج',
+      'promo': 'ترقية',
+      'promotion': 'ترقية',
+      'wedding': 'زواج',
+      'weddings': 'زواج',
+      'birthday': 'ميلاد',
+      'birthdays': 'ميلاد',
+      'hajj': 'حج',
+      'gift': 'هدية',
+      'gifts': 'هدية'
+    };
+    const mappedCat = catMap[catParam.toLowerCase()] || decodeURIComponent(catParam);
+    const validCats = ['تخرج', 'ترقية', 'زواج', 'ميلاد', 'حج', 'هدية'];
+    if (validCats.includes(mappedCat)) {
+      setCategory(mappedCat);
+      setTimeout(() => {
+        elements.productsGrid.scrollIntoView({ behavior: 'smooth' });
+      }, 500);
+    }
+  }
+
+  // دعم رابط التواصل السريع عبر الواتساب
+  const contactParam = urlParams.get('contact');
+  if (contactParam && contactParam.toLowerCase() === 'whatsapp') {
+    setTimeout(() => {
+      // النزول لجزئية التواصل في أسفل الصفحة كخيار احتياطي ومظهر طبيعي
+      if (elements.footerContactH) {
+        elements.footerContactH.scrollIntoView({ behavior: 'smooth' });
+      }
+      
+      // فتح رابط الواتساب مباشرة برسالة ترحيبية مهيأة للعملاء القادمين من الإعلان
+      const welcomeMsg = encodeURIComponent("السلام عليكم، أود الاستفسار وتنسيق طلب من موقع هديتي 🌸");
+      window.location.href = `https://wa.me/97477403038?text=${welcomeMsg}`;
+    }, 600);
+  }
 }
 
 function initHeroVideo() {
@@ -593,6 +637,20 @@ function bindEvents() {
   // heroCta functions as a direct WhatsApp link, no click interception needed
   
   bindLightboxEvents();
+
+  // تتبع نقرات زر الواتساب العائم
+  const floatingWa = document.getElementById("floating-wa-btn");
+  if (floatingWa) {
+    floatingWa.addEventListener("click", () => {
+      if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+          'send_to': 'AW-18239550357',
+          'event_category': 'Floating WhatsApp Click',
+          'event_label': 'Floating Button'
+        });
+      }
+    });
+  }
 }
 
 // Navigation link clicks are handled by the category horizontal links scroll
@@ -684,6 +742,16 @@ function filterAndSortProducts() {
 function orderProductWhatsApp(prodId) {
   const prod = PRODUCTS.find(p => p.id === prodId);
   if (!prod) return;
+
+  // تتبع حدث التحويل في جوجل عند الضغط على واتساب للمنتج
+  if (typeof gtag === 'function') {
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18239550357',
+      'event_category': 'Product WhatsApp Click',
+      'event_label': prodId
+    });
+  }
+
   const fullDomain = window.location.origin + window.location.pathname;
   const imageUrl = fullDomain + (fullDomain.endsWith("/") ? "" : "/") + encodeURI(prod.image);
   
@@ -877,6 +945,16 @@ function handleCheckoutSubmit(e) {
   }
   
   const orderNumber = "HD-" + Math.floor(100000 + Math.random() * 900000);
+
+  // تتبع حدث التحويل في جوجل عند إرسال نموذج الطلب بالكامل
+  if (typeof gtag === 'function') {
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18239550357',
+      'event_category': 'Checkout Submission',
+      'event_label': orderNumber
+    });
+  }
+
   const receiptHTML = buildReceiptHtml();
   const waUrl = buildWhatsAppLink(name, phone, address, payment, orderNumber);
   

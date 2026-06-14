@@ -3,8 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.google.com https://www.google.com.qa https://googleads.g.doubleclick.net; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.googletagmanager.com; connect-src 'self' https://cloudflareinsights.com https://www.google-analytics.com https://stats.g.doubleclick.net https://www.googleadservices.com; frame-ancestors 'none';">
   <meta name="referrer" content="no-referrer-when-downgrade">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18239550357"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'AW-18239550357');
+  </script>
   <title>هديتي للورود وتجهيز المناسبات 📞 77403038</title>
   <meta name="description" content="هديتي (هديتى) للورود وتجهيز المناسبات في قطر. نوفر أجمل باقات الورد وتنسيقات الهدايا الراقية مع خدمة توصيل سريعة لجميع مناطق قطر. للطلب تواصل معنا عبر واتساب 77403038.">
   <meta property="og:title" content="هديتي للورود وتجهيز المناسبات 📞 77403038">
@@ -254,7 +263,7 @@
   </div>
 
   <!-- FLOATING WHATSAPP BUTTON -->
-  <a href="https://wa.me/97477403038" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Contact Hdyati on WhatsApp">
+  <a id="floating-wa-btn" href="https://wa.me/97477403038" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Contact Hdyati on WhatsApp">
     <i class="fab fa-whatsapp"></i>
   </a>
 
